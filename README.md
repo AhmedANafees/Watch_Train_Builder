@@ -2,6 +2,8 @@
 
 An interactive designer for the going train of a mechanical watch: barrel → center → third → fourth → escape.
 
+**Live app: [watch-train-builder.vercel.app](https://watch-train-builder.vercel.app/)**
+
 Set a movement diameter and a beat rate. The app finds tooth counts that keep time exactly, picks module sizes you can buy cutters for, and folds the train to fit inside the movement, drawn to scale. Drag the wheels to rearrange the layout, edit tooth counts, check every speed and clearance, and export a list of the cutters needed to make it.
 
 Companion to my [Watch Movement Configurator](https://github.com/AhmedANafees/Watch_Movement_Configurator), a Python geometry engine for the same problem.
@@ -131,7 +133,9 @@ npm run build      # type-check + production build in dist/
 
 ## Deploying
 
-The project is set up for Vercel. To deploy it, import the repo in Vercel (Add New → Project) and click Deploy. `vercel.json` sets the Vite build, the `dist` output folder and long-term caching for the build's hashed assets. Once the repo is connected, every push to `main` redeploys and each pull request gets a preview link.
+Hosted on Vercel at [watch-train-builder.vercel.app](https://watch-train-builder.vercel.app/), deployed from this repo. Every push to `main` redeploys the live site, and each pull request gets its own preview link.
+
+`vercel.json` sets the Vite build, the `dist` output folder and long-term caching for the build's hashed assets. To deploy your own copy, import the repo in Vercel (Add New → Project) and click Deploy.
 
 ## Next steps
 
