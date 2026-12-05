@@ -2,13 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
-
-html, body, #root {
-height: 100%;
+html,
+body,
+#root {
+  height: 100%;
 }
 
+body {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
 
-/* small helpers */
-.canvas-border {
-border: 1px dashed rgba(255,255,255,0.06);
+/* hide number spinners: values are typed, and arrow keys still work */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
 }
