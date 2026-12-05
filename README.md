@@ -67,7 +67,8 @@ Modules can be locked to a cutter catalogue, so every part can actually be cut:
 - Settings and Analysis panels collapse to slim side strips. Sections and the view options fold too.
 - Undo and redo (Ctrl+Z, Ctrl+Y or Ctrl+Shift+Z).
 - The design is saved in the browser automatically.
-- Save and open designs as JSON, and export the drawing as SVG at true scale.
+- Save and open designs as JSON.
+- **Export SVG** at a scale you choose: true size (1:1, for CAD or laser cutting), 2:1, 5:1, 10:1, 20:1 or a custom scale. The dialog shows the output size in mm and pixels, and the export always contains the whole movement, whatever the zoom.
 
 ## Default design
 
@@ -98,7 +99,7 @@ These are simplifications or assumptions, not checked against a reference calibe
 
 ## Tech stack
 
-React 19, TypeScript, Vite 8, Tailwind CSS 3, SVG and Vitest. All the horology lives in pure functions under `src/model/`, covered by 37 tests. The UI only renders them.
+React 19, TypeScript, Vite 8, Tailwind CSS 3, SVG and Vitest. All the horology lives in pure functions under `src/model/`, covered by 41 tests. The UI only renders them.
 
 ```
 src/
@@ -111,11 +112,12 @@ src/
 │   ├── rank.ts           # ranks trains by conflicts, cutter grades and cutter count
 │   ├── tooling.ts        # cutters a design needs, cost, manufacturability problems
 │   ├── toolingExport.ts  # cutter list as CSV and printable HTML
+│   ├── svgExport.ts      # SVG export sizes and scale maths
 │   ├── teeth.ts          # cycloidal wheel, pinion and escape-wheel outlines as SVG paths
 │   ├── defaults.ts       # default design, automatic conflict resolution
 │   └── model.test.ts
 ├── state/store.tsx       # reducer, undo/redo, notices, localStorage
-└── components/           # Header, DesignPanel, TrainCanvas, AnalysisPanel, ToolingWindow, ui
+└── components/           # Header, DesignPanel, TrainCanvas, AnalysisPanel, ToolingWindow, ExportSvgDialog, ui
 ```
 
 ## Getting started

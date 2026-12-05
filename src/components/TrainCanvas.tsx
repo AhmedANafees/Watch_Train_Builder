@@ -271,6 +271,7 @@ export default function TrainCanvas() {
               <circle cx={p.pos.x} cy={p.pos.y} r={jewel * 0.35} fill="#1a1816" />
               {view.showLabels && (
                 <text
+                  data-label-y0={p.pos.y + jewel}
                   x={p.pos.x}
                   y={p.pos.y + jewel + (R * 0.075) / viewport.zoom}
                   textAnchor="middle"

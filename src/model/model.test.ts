@@ -3,6 +3,7 @@ import { DIN_780_S1, isModuleAvailable, meshModules, moduleTier, PP_THORNTON } f
 import { rankSolutions } from './rank'
 import { toolingReport } from './tooling'
 import { toolingCsv, toolingHtml, toolingRows } from './toolingExport'
+import { exportSize, FRAME_FACTOR, isValidScale, PX_PER_MM, strokeForExport } from './svgExport'
 import { buildDesign, designErrorCount, resolveConflicts } from './defaults'
 import { arborParts, autoArrange, centerDistance, fitModules, geometryIssues, trainExtent, FIT_MARGIN } from './geometry'
 import { arborSpeeds, BEAT_RATES, escapeRevPerHour, kinematicChecks, powerReserveHours } from './kinematics'
@@ -231,5 +232,28 @@ describe('tooling export', () => {
     expect(html).toMatch(/^<!DOCTYPE html>/)
     expect(html).toContain('<table>')
     expect(html).not.toMatch(/undefined|NaN/)
+  })
+})
+
+describe('SVG export scaling', () => {
+  it('true size frames the movement plus margin in mm', () => {
+    const s = exportSize(26, 1)
+    expect(s.frameMm).toBeCloseTo(26 * FRAME_FACTOR)
+    expect(s.mm).toBeCloseTo(s.frameMm)
+    expect(s.px).toBeCloseTo((s.mm * 96) / 25.4)
+  })
+
+  it('scale multiplies the output size', () => {
+    expect(exportSize(26, 10).mm).toBeCloseTo(exportSize(26, 1).mm * 10)
+  })
+
+  it('screen-pixel strokes print the same width at any scale', () => {
+    for (const scale of [1, 10]) expect(strokeForExport(1.5, scale) * scale * PX_PER_MM).toBeCloseTo(1.5)
+  })
+
+  it('rejects silly scales', () => {
+    expect(isValidScale(0)).toBe(false)
+    expect(isValidScale(NaN)).toBe(false)
+    expect(isValidScale(10)).toBe(true)
   })
 })

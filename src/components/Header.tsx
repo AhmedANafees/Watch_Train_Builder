@@ -1,27 +1,17 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { useStore, isTrainDesign } from '../state/store'
 import { toolingReport } from '../model/tooling'
 import { download } from './download'
+import ExportSvgDialog from './ExportSvgDialog'
 import { Button } from './ui'
 
 export default function Header({ toolingOpen, onToggleTooling }: { toolingOpen: boolean; onToggleTooling: () => void }) {
   const { state, dispatch } = useStore()
   const fileRef = useRef<HTMLInputElement>(null)
+  const [exportOpen, setExportOpen] = useState(false)
   const tooling = toolingReport(state.design)
   const cutters = tooling.needs.length
   const problems = tooling.problems.length
-
-  const exportSvg = () => {
-    const svg = document.getElementById('train-svg')
-    if (!svg) return
-    const clone = svg.cloneNode(true) as SVGSVGElement
-    const R = state.design.movementDiameter / 2
-    const size = R * 2.36
-    clone.setAttribute('viewBox', `${-size / 2} ${-size / 2} ${size} ${size}`)
-    clone.setAttribute('width', `${size}mm`)
-    clone.setAttribute('height', `${size}mm`)
-    download('watch-train.svg', new XMLSerializer().serializeToString(clone), 'image/svg+xml')
-  }
 
   const importJson = async (file: File) => {
     try {
@@ -57,7 +47,7 @@ export default function Header({ toolingOpen, onToggleTooling }: { toolingOpen: 
         </Button>
         <Button onClick={() => download('watch-train.json', JSON.stringify(state.design, null, 2), 'application/json')}>Save JSON</Button>
         <Button onClick={() => fileRef.current?.click()}>Open JSON</Button>
-        <Button onClick={exportSvg}>Export SVG</Button>
+        <Button onClick={() => setExportOpen(true)}>Export SVG</Button>
         <Button variant="ghost" onClick={() => dispatch({ type: 'reset' })} title="Rebuild the default train for this diameter and beat rate">
           Reset
         </Button>
@@ -73,6 +63,7 @@ export default function Header({ toolingOpen, onToggleTooling }: { toolingOpen: 
           }}
         />
       </div>
+      {exportOpen && <ExportSvgDialog onClose={() => setExportOpen(false)} />}
     </header>
   )
 }
